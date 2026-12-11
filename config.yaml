@@ -1,0 +1,73 @@
+# ============================================================
+#  Sublet Watch — your settings
+#  Edit the numbers/words below. Nothing else needs changing.
+# ============================================================
+
+# --- Money ---
+budget_max: 1900          # most you'll pay per month, all-in
+budget_comfortable: 1500  # listings at/below this score higher
+
+# --- Dates ---
+move_in_by: 2027-01-15    # must be able to move in on or before this
+need_through: 2027-06-30  # ideally covered through this date
+min_stay_months: 4        # ignore anything shorter than this
+
+# --- Commute ---
+commute_to: south_station
+max_commute_minutes: 50   # hard cutoff
+good_commute_minutes: 30  # at/under this scores higher
+
+# --- Housemates ---
+roommates:
+  # Skip listings where the lister says women/girls only.
+  # This reads the lister's OWN stated preference; it never guesses
+  # anything about people from names, photos, or anything else.
+  exclude_female_only: true
+  # Nudge up listings that say all-male or male roommates.
+  prefer_all_male: true
+  # Nudge up listings mentioning grad students / young professionals.
+  prefer_grad_or_professional: true
+
+# --- Housing type ---
+# Rooms in shared apartments are the realistic option at this budget.
+# Set to false if you only want a private studio/1BR.
+allow_shared_apartment: true
+allow_private_studio: true
+require_furnished: false  # true = only furnished places
+
+# --- Notifications (optional) ---
+# ntfy is a free push-notification service. No account needed.
+# Pick any hard-to-guess topic name, install the "ntfy" phone app,
+# and subscribe to the same topic. Leave blank to turn push off.
+ntfy_topic: ""
+# Anything scoring at/above this gets an instant push, not just the
+# daily digest. Sublets go fast, so keep this fairly low.
+instant_push_score: 70
+
+# --- Detail lookups ---
+# Listing cards don't show availability dates; the listing's own page
+# does. After the cheap filtering pass, the most promising listings with
+# unreadable dates get their page fetched so the dates become real.
+# Each one is a request, so this caps how many per run.
+detail_fetch_limit: 60
+
+# --- Sources ---
+# Comment out a line with # to turn that source off.
+#
+# Run `python3 run.py --check-sources` to see which ones are alive.
+#
+# The university boards are the backbone -- they tag listings with a
+# lease length and a sublet category, which is the filtering that makes
+# this worth automating at all.
+#
+# The two Craigslist sources go through Open RSS, because Craigslist
+# removed its own feeds. If they report 0, comment them out and check
+# Craigslist by hand instead (the README has the two bookmarks). It's a
+# one-minute skim and worth doing daily either way.
+sources:
+  # - craigslist_boston_sublets
+  # - craigslist_boston_rooms
+  - offcampus_bu
+  - offcampus_tufts
+  - offcampus_bc
+  - offcampus_northeastern
