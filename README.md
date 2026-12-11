@@ -60,6 +60,15 @@ If double-clicking doesn't work, open Terminal (Mac) or Command Prompt
 4. Go to **Settings → Pages**. Under "Build and deployment", set
    Source = `Deploy from a branch`, Branch = `main`, folder = `/docs`.
    Save.
+
+   **If Pages says "Upgrade or make this repository public":** that's
+   expected on a free account — GitHub Pages only serves private repos
+   on paid plans. Either make the repo public (nothing in here is
+   secret, as long as `ntfy_topic` stays blank in `config.yaml` and
+   lives in an Actions secret instead), or keep it private and deploy
+   through Cloudflare Pages or Netlify, both of which serve from a
+   private GitHub repo for free. Everything else in this setup is
+   unaffected either way.
 5. Go to **Actions**, click `Sublet Watch` in the sidebar, then
    **Run workflow**. The first run takes about a minute.
 

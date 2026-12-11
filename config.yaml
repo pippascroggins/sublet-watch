@@ -39,6 +39,16 @@ require_furnished: false  # true = only furnished places
 # ntfy is a free push-notification service. No account needed.
 # Pick any hard-to-guess topic name, install the "ntfy" phone app,
 # and subscribe to the same topic. Leave blank to turn push off.
+#
+# !! IF THIS REPO IS PUBLIC, LEAVE THIS BLANK. !!
+# An ntfy topic is a password in disguise: anyone who knows the name can
+# read every alert sent to it, and send their own. Put it in a GitHub
+# Actions secret named NTFY_TOPIC instead (Settings > Secrets and
+# variables > Actions). The code reads that secret automatically and it
+# overrides whatever is here, so push still works and the name stays out
+# of the repo.
+#
+# Setting it here is fine when you're only running on your own laptop.
 ntfy_topic: ""
 # Anything scoring at/above this gets an instant push, not just the
 # daily digest. Sublets go fast, so keep this fairly low.
@@ -65,6 +75,10 @@ detail_fetch_limit: 60
 # Craigslist by hand instead (the README has the two bookmarks). It's a
 # one-minute skim and worth doing daily either way.
 sources:
+  # Disabled: Craigslist retired its RSS feeds and the Open RSS bridge
+  # returned nothing. Check these two by hand instead:
+  #   https://boston.craigslist.org/search/sub
+  #   https://boston.craigslist.org/search/roo
   # - craigslist_boston_sublets
   # - craigslist_boston_rooms
   - offcampus_bu
