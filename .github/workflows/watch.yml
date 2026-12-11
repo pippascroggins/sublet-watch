@@ -3,8 +3,8 @@ name: Sublet Watch
 on:
   schedule:
     # Every 30 minutes between 11:00 and 04:00 UTC = 6am to 11pm Eastern.
-    - cron: "*/30 11-23 * * *"
-    - cron: "*/30 0-4 * * *"
+    - cron: "7,37 11-23 * * *"
+    - cron: "7,37 0-4 * * *"
   workflow_dispatch:        # the "Run workflow" button, for running it by hand
 
 permissions:
