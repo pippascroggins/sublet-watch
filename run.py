@@ -170,6 +170,12 @@ def main(argv=None):
         listings = sources.fetch(cfg["sources"])
 
     if not listings:
+        if os.environ.get("GITHUB_ACTIONS"):
+            # Shows as a yellow warning on the run in the Actions tab, so
+            # an empty run no longer looks identical to a healthy one.
+            print("::warning title=No listings::Every source returned 0 "
+                  "listings, so the page was not updated. See the "
+                  "'Check the listings' step for the reason.")
         log.error("No listings came back from any source.")
         log.error("Try:  python3 run.py --dry-run   to check the rest works.")
         log.error("If that's fine, a source URL or its markup has changed.")
