@@ -43,6 +43,14 @@ def _get(url, accept=None):
     return resp
 
 
+def _describe(exc):
+    """Short, readable reason for a failed request."""
+    resp = getattr(exc, "response", None)
+    if resp is not None:
+        return f"HTTP {resp.status_code} {resp.reason or ''}".strip()
+    return f"{type(exc).__name__}: {exc}"[:200]
+
+
 def _blank(source, url):
     return {
         "source": source, "url": url, "title": "", "location": "",
@@ -218,16 +226,24 @@ def fetch_ocp(name, base):
     out, seen = [], set()
     paths = ["/housing"] + [f"/housing/page-{n}"
                             for n in range(2, OCP_MAX_PAGES + 1)]
+    pages_read = 0
 
     for path in paths:
         url = urllib.parse.urljoin(base, path)
         try:
             resp = _get(url)
         except Exception as exc:
-            # Per-URL detail is debug: the run-level summary says whether a
-            # source came back empty, and -v shows why.
+            if path == "/housing":
+                # If the first page fails, the rest will too. Say why at
+                # warning level -- this is the line that explains a run
+                # with 0 listings (e.g. "403 Forbidden" when a site
+                # blocks GitHub's servers).
+                log.warning("%s: could not load %s -- %s", name, url,
+                            _describe(exc))
+                break
             log.debug("%s: %s (%s)", name, url, exc)
             continue
+        pages_read += 1
 
         soup = BeautifulSoup(resp.text, "html.parser")
         anchors = soup.select('a[href*="/housing/property/"]')
@@ -280,7 +296,7 @@ def fetch_ocp(name, base):
 
         time.sleep(POLITE_DELAY)
 
-    log.info("%s: %d listings across %d page(s)", name, len(out), paths.index(path) + 1)
+    log.info("%s: %d listings across %d page(s)", name, len(out), pages_read)
     return out
 
 
